@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+/* Statusly — "control room": cool navy surfaces, one teal accent, and status colours that always come with an icon and a word. */
+@theme {
+  --font-sans: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Code Variable', ui-monospace, Menlo, monospace;
+  --font-frame: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-up: var(--up);
+  --color-warn: var(--warn);
+  --color-down: var(--down);
+  --color-frame: #f5f4f0;
+  --color-frame-ink: #101828;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --raised: #f6f8fb;
+  --ink: #0b1220;
+  --muted: #566279;
+  --line: #d8dfea;
+  --accent: #0b7a85;
+  --accent-ink: #ffffff;
+  --up: #0f7b55;
+  --warn: #a15c00;
+  --down: #c0301f;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a111e;
+  --surface: #111b2d;
+  --raised: #17233a;
+  --ink: #e7edfb;
+  --muted: #94a3bf;
+  --line: #25324b;
+  --accent: #3dd6c6;
+  --accent-ink: #06201e;
+  --up: #3ecf8e;
+  --warn: #f2b84b;
+  --down: #ff7366;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0a111e;
+    --surface: #111b2d;
+    --raised: #17233a;
+    --ink: #e7edfb;
+    --muted: #94a3bf;
+    --line: #25324b;
+    --accent: #3dd6c6;
+    --accent-ink: #06201e;
+    --up: #3ecf8e;
+    --warn: #f2b84b;
+    --down: #ff7366;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100svh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+dialog::backdrop {
+  background: rgb(5 10 20 / 0.6);
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--up) 55%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+.beat {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

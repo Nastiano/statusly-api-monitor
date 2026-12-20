@@ -1,0 +1,4 @@
+# Only the settings this repository needs. check-monitors authenticates callers itself:
+# the scheduler sends a shared secret, and the web app sends the visitor's own session token.
+[functions.check-monitors]
+verify_jwt = false
